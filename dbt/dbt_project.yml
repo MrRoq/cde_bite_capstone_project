@@ -1,0 +1,33 @@
+name: cde_bite
+
+profile: cdebite
+
+
+seed-paths: ["seeds"]
+model-paths: ["models"]
+macro-paths: ["macros"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+
+
+models:
+  cde_bite:
+    # +static_analysis: strict
+
+    staging:
+      +materialized: view
+
+    marts:
+      +materialized: table
+
+    intermediate:
+      +materialized: table
+
+  elementary:
+    +schema: elementary
+    # Materialize staging models as views, and marts as tables
+
+# flags:
+#   require_generic_test_arguments_property: true

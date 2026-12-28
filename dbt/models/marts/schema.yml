@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: mart_order_profitability
+    description: "One row per order with revenue, costs, and net contribution margin."
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_status
+        data_tests:
+          - not_null
+      - name: net_contribution
+        data_tests:
+          - not_null
+
+  - name: mart_delivery_performance
+    description: "Delivery time breakdowns and cancellation rates by city and order status."
+    columns:
+      - name: restaurant_city
+        data_tests:
+          - not_null
+
+  - name: mart_promo_performance
+    description: "Promo code usage, funnel metrics, and delivery rates per campaign."
+    columns:
+      - name: campaign_name
+        data_tests:
+          - not_null
+
+  - name: mart_courier_performance
+    description: "Courier shift hours, activity, and speed aggregated per courier."
+    columns:
+      - name: courier_id
+        data_tests:
+          - not_null
+
+  - name: mart_restaurant_performance
+    description: "Revenue, commission, refunds, and delivery times per restaurant."
+    columns:
+      - name: restaurant_id
+        data_tests:
+          - not_null

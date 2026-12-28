@@ -1,0 +1,37 @@
+# Secrets
+.env
+*.pem
+*.key
+source/credentials*
+*service*account*.json
+source/token.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+dbt/package-lock.yml
+dbt/.env
+
+# Terraform
+
+infra/.terraform/
+*.tfstate
+*.tfstate.*
+infra/.terraform.lock.hcl
+
+# Airflow
+airflow.db
+logs/
+
+state.json
+profiles.yml
+ci/profiles.yml
+deployment/profiles.yml
+.vscode/

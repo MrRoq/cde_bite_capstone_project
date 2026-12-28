@@ -1,0 +1,174 @@
+version: 2
+
+models:
+  - name: stg_postgres__users
+    description: "Cleaned and standardised user records from PostgreSQL."
+    columns:
+      - name: user_id
+        description: "Unique identifier for each user."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_postgres__couriers
+    description: "Cleaned and standardised courier records from PostgreSQL."
+    columns:
+      - name: courier_id
+        description: "Unique identifier for each courier."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_postgres__orders
+    description: "Cleaned and standardised order records from PostgreSQL."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+      - name: restaurant_id
+        data_tests:
+          - not_null
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - DELIVERED
+                  - CANCELLED
+                  - PICKED_UP
+                  - PREPARING
+                  - PLACED
+      - name: total_amount
+        data_tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+  - name: stg_postgres__restaurants
+    description: "Cleaned and standardised restaurant records from PostgreSQL."
+    columns:
+      - name: restaurant_id
+        description: "Unique identifier for each restaurant."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_postgres__order_items
+    description: "Cleaned and standardised order line items from PostgreSQL."
+    columns:
+      - name: order_item_id
+        description: "Unique identifier for each order line item."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+  - name: stg_postgres__payments
+    description: "Cleaned and standardised payment records from PostgreSQL."
+    columns:
+      - name: payment_id
+        description: "Unique identifier for each payment."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+  - name: stg_gdrive__courier_shifts_incentives
+    description: "Cleaned courier shift and incentive records from Anthropic Sheets."
+    columns:
+      - name: shift_id
+        description: "Unique identifier for each shift."
+        data_tests:
+          - unique
+          - not_null
+      - name: courier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__couriers')
+                field: courier_id
+
+  - name: stg_gdrive__marketing_campaigns_promos
+    description: "Cleaned marketing campaign and promotion records from Anthropic Sheets."
+    columns:
+      - name: campaign_promo_id
+        description: "Unique identifier for each campaign promotion."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_gdrive__restuarant_commission_contracts
+    description: "Cleaned restaurant commission contract records from Anthropic Sheets."
+    columns:
+      - name: contract_id
+        description: "Unique identifier for each contract."
+        data_tests:
+          - unique
+          - not_null
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__restaurants')
+                field: restaurant_id
+
+  - name: stg_gdrive__support_refunds_disputes
+    description: "Cleaned support refund and dispute records from Anthropic Sheets."
+    columns:
+      - name: ticket_id
+        description: "Unique identifier for each support ticket."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__orders')
+                field: order_id
+
+  - name: stg_telemetry__app_events
+    description: "Cleaned app event records from Anthropic S3 telemetry."
+    columns:
+      - name: event_id
+        description: "Unique identifier for each app event."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_telemetry__driver_gps_pings
+    description: "Cleaned driver GPS ping records from Anthropic S3 telemetry."
+    columns:
+      - name: ping_id
+        description: "Unique identifier for each GPS ping."
+        data_tests:
+          - unique
+          - not_null
+      - name: courier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_postgres__couriers')
+                field: courier_id

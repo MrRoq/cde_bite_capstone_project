@@ -1,0 +1,40 @@
+
+version: 2
+
+sources:
+  - name: postgres
+    database: cde_bite_raw
+    schema: postgres
+    tables:
+      - name: couriers
+      - name: order_items
+      - name: orders
+        identifier: ORDERS
+        # quoting:
+        #   database: false
+        #   schema: false
+        #   identifier: false
+        columns:
+          - name: order_id
+            data_tests:
+              - unique
+              - not_null
+      - name: payments
+      - name: restaurants
+      - name: users
+
+  - name: gdrive
+    database: cde_bite_raw
+    schema: gdrive
+    tables:
+      - name: courier_shifts_incentives
+      - name: marketing_campaigns_promos
+      - name: restuarant_commission_contracts
+      - name: support_refunds_disputes
+
+  - name: telemetry
+    database: cde_bite_raw
+    schema: telemetry
+    tables:
+      - name: app_events
+      - name: driver_gps_pings
